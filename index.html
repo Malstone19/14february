@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💕 For Elizabeth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Marck+Script&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1a0a2e 0%, #2d1b4e 30%, #4a1942 60%, #1a0a2e 100%);
+      background-size: 400% 400%;
+      animation: gradient 8s ease infinite;
+      font-family: 'Caveat', 'Marck Script', cursive;
+      color: #ffd1dc;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    @keyframes gradient {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .screen {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Start */
+    .click-me {
+      font-size: clamp(2rem, 8vw, 4rem);
+      font-weight: 700;
+      cursor: pointer;
+      text-shadow: 0 0 20px rgba(255, 105, 180, 0.5);
+      transition: transform 0.2s, text-shadow 0.2s;
+      padding: 20px;
+      user-select: none;
+    }
+
+    .click-me:hover {
+      transform: scale(1.1);
+      text-shadow: 0 0 30px rgba(255, 105, 180, 0.8);
+    }
+
+    .click-me:active {
+      transform: scale(0.98);
+    }
+
+    /* Questions */
+    .question-text {
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      margin-bottom: 40px;
+      text-shadow: 0 0 15px rgba(255, 182, 193, 0.4);
+    }
+
+    .buttons {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      padding: 16px 40px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      font-weight: 700;
+    }
+
+    .btn:hover {
+      transform: scale(1.08);
+    }
+
+    .btn-yes {
+      background: linear-gradient(145deg, #ff6b9d, #c44569);
+      color: white;
+      box-shadow: 0 4px 20px rgba(255, 105, 180, 0.4);
+    }
+
+    .btn-yes:hover {
+      box-shadow: 0 6px 30px rgba(255, 105, 180, 0.6);
+    }
+
+    .btn-no {
+      background: linear-gradient(145deg, #6c5ce7, #a29bfe);
+      color: white;
+      box-shadow: 0 4px 20px rgba(108, 92, 231, 0.4);
+    }
+
+    .btn-no:hover {
+      box-shadow: 0 6px 30px rgba(108, 92, 231, 0.6);
+    }
+
+    .buttons .btn-no {
+      position: relative;
+      transition: transform 0.25s ease, box-shadow 0.2s;
+    }
+
+    /* Impossible screen */
+    .impossible-text {
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      color: #ff6b9d;
+      margin-bottom: 30px;
+      text-shadow: 0 0 20px rgba(255, 107, 157, 0.6);
+      animation: shake 0.5s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+
+    .back-yes {
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      color: #ffd1dc;
+      text-decoration: none;
+      padding: 14px 36px;
+      background: linear-gradient(145deg, #ff6b9d, #c44569);
+      border-radius: 50px;
+      font-weight: 700;
+      box-shadow: 0 4px 20px rgba(255, 105, 180, 0.4);
+      transition: transform 0.2s;
+    }
+
+    .back-yes:hover {
+      transform: scale(1.08);
+    }
+
+    .back-yes {
+      animation: pulseBtn 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulseBtn {
+      0%, 100% { transform: scale(1); box-shadow: 0 4px 20px rgba(255, 105, 180, 0.4); }
+      50% { transform: scale(1.05); box-shadow: 0 6px 28px rgba(255, 105, 180, 0.6); }
+    }
+
+    .back-yes:hover {
+      animation: none;
+    }
+
+    /* Индикатор прогресса */
+    .progress-wrap {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      z-index: 10;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .progress-wrap.visible {
+      opacity: 1;
+    }
+
+    .progress-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255, 209, 220, 0.35);
+      border: 2px solid rgba(255, 182, 193, 0.5);
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    .progress-dot.filled {
+      background: #ff6b9d;
+      border-color: #ff8fab;
+      box-shadow: 0 0 12px rgba(255, 107, 157, 0.6);
+    }
+
+    /* Затемнение перед сердцем */
+    .heart-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(26, 10, 46, 0.92);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .heart-overlay.visible {
+      display: flex;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .heart-overlay .loader-text {
+      font-family: inherit;
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      color: #ffd1dc;
+      opacity: 0.9;
+    }
+
+    .heart-overlay .loader-dots::after {
+      content: '';
+      animation: loaderDots 1s steps(4, end) infinite;
+    }
+
+    @keyframes loaderDots {
+      0% { content: ''; }
+      25% { content: '.'; }
+      50% { content: '..'; }
+      75% { content: '...'; }
+      100% { content: ''; }
+    }
+
+    /* Heart screen — классическая форма: два круга сверху + ромб снизу */
+    .heart-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .heart {
+      width: min(150px, 42vw);
+      height: min(150px, 42vw);
+      position: relative;
+      transform: rotate(45deg);
+      animation: pulse 1.2s ease-in-out infinite;
+      background: #ff6b9d;
+      box-shadow: 0 0 40px rgba(255, 107, 157, 0.6);
+    }
+
+    .heart::before,
+    .heart::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: #ff6b9d;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      left: -50%;
+      top: 0;
+    }
+
+    .heart::after {
+      left: 0;
+      top: -50%;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: rotate(45deg) scale(1); filter: drop-shadow(0 0 20px rgba(255, 107, 157, 0.5)); }
+      50% { transform: rotate(45deg) scale(1.08); filter: drop-shadow(0 0 35px rgba(255, 107, 157, 0.8)); }
+    }
+
+    .love-text {
+      font-size: clamp(2.2rem, 7vw, 4rem);
+      font-weight: 700;
+      color: #ffd1dc;
+      text-shadow: 0 0 25px rgba(255, 182, 193, 0.6);
+      animation: fadeIn 0.8s ease 0.3s both;
+    }
+
+    /* Фотографии на последней странице */
+    .heart-screen-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+      max-width: 1200px;
+      padding: 16px;
+    }
+
+    .photos-collage {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      width: 100%;
+      max-width: 680px;
+      margin-top: 8px;
+    }
+
+    .photos-collage .photo-wrap {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      aspect-ratio: 1;
+    }
+
+    .photos-collage .photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photos-collage .photo-wrap.rot-left { transform: rotate(-4deg); }
+    .photos-collage .photo-wrap.rot-right { transform: rotate(5deg); }
+    .photos-collage .photo-wrap.rot-left2 { transform: rotate(-6deg); }
+    .photos-collage .photo-wrap.rot-right2 { transform: rotate(3deg); }
+    .photos-collage .photo-wrap.rot-left3 { transform: rotate(2deg); }
+    .photos-collage .photo-wrap.rot-right3 { transform: rotate(-5deg); }
+    .photos-collage .photo-wrap.rot-left4 { transform: rotate(6deg); }
+    .photos-collage .photo-wrap.rot-right4 { transform: rotate(-3deg); }
+
+    @media (max-width: 700px) {
+      .photos-collage {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .photos-collage .photo-wrap {
+        border-radius: 16px;
+      }
+    }
+
+    .hearts-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .hearts-bg span {
+      position: absolute;
+      font-size: 20px;
+      opacity: 0.3;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.3; }
+      90% { opacity: 0.2; }
+      100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+    }
+
+    .content-wrap {
+      position: relative;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts-bg" id="heartsBg"></div>
+
+  <div class="heart-overlay" id="heartOverlay">
+    <span class="loader-text">Сейчас покажу</span>
+    <span class="loader-dots"></span>
+  </div>
+
+  <div class="progress-wrap" id="progressWrap">
+    <span class="progress-dot" data-step="1"></span>
+    <span class="progress-dot" data-step="2"></span>
+    <span class="progress-dot" data-step="3"></span>
+    <span class="progress-dot" data-step="4"></span>
+    <span class="progress-dot" data-step="5"></span>
+  </div>
+
+  <div class="content-wrap">
+    <!-- 0: Кликни меня -->
+    <div class="screen active" id="screen-start">
+      <div class="click-me" id="clickMe">Кликни меня</div>
+    </div>
+
+    <!-- 1: Вопрос 1 - точно??? -->
+    <div class="screen" id="screen-q1">
+      <p class="question-text">Точно???</p>
+      <div class="buttons" id="buttons-q1">
+        <button class="btn btn-yes" data-next="q2">Да</button>
+        <button class="btn btn-no" data-next="impossible1">Нет</button>
+      </div>
+    </div>
+
+    <!-- После Нет на вопросе 1 -->
+    <div class="screen" id="screen-impossible1">
+      <p class="impossible-text">Тогда давай ещё раз?</p>
+      <a href="#" class="back-yes" id="backToQ1">Да</a>
+    </div>
+
+    <!-- Вопрос 2 -->
+    <div class="screen" id="screen-q2">
+      <p class="question-text">Правда-правда?</p>
+      <div class="buttons" id="buttons-q2">
+        <button class="btn btn-yes" data-next="q3">Да</button>
+        <button class="btn btn-no" data-next="impossible2">Нет</button>
+      </div>
+    </div>
+
+    <div class="screen" id="screen-impossible2">
+      <p class="impossible-text">Уверена, что нет?</p>
+      <a href="#" class="back-yes" id="backToQ2">Да</a>
+    </div>
+
+    <!-- Вопрос 3 -->
+    <div class="screen" id="screen-q3">
+      <p class="question-text">Серьёзно?</p>
+      <div class="buttons" id="buttons-q3">
+        <button class="btn btn-yes" data-next="q4">Да</button>
+        <button class="btn btn-no" data-next="impossible3">Нет</button>
+      </div>
+    </div>
+
+    <div class="screen" id="screen-impossible3">
+      <p class="impossible-text">Подумай ещё раз</p>
+      <a href="#" class="back-yes" id="backToQ3">Да</a>
+    </div>
+
+    <!-- Вопрос 4 -->
+    <div class="screen" id="screen-q4">
+      <p class="question-text">Ни капельки не сомневаешься?</p>
+      <div class="buttons" id="buttons-q4">
+        <button class="btn btn-yes" data-next="q5">Да</button>
+        <button class="btn btn-no" data-next="impossible4">Нет</button>
+      </div>
+    </div>
+
+    <div class="screen" id="screen-impossible4">
+      <p class="impossible-text">Точно нет?</p>
+      <a href="#" class="back-yes" id="backToQ4">Да</a>
+    </div>
+
+    <!-- Вопрос 5 - последний -->
+    <div class="screen" id="screen-q5">
+      <p class="question-text">Уверена?</p>
+      <div class="buttons" id="buttons-q5">
+        <button class="btn btn-yes" data-next="heart">Да</button>
+        <button class="btn btn-no" data-next="impossible5">Нет</button>
+      </div>
+    </div>
+
+    <div class="screen" id="screen-impossible5">
+      <p class="impossible-text">Последний шанс!</p>
+      <a href="#" class="back-yes" id="backToQ5">Да</a>
+    </div>
+
+    <!-- Сердце + Люблю тебя + фотографии -->
+    <div class="screen" id="screen-heart">
+      <div class="heart-screen-wrap">
+        <div class="heart-container">
+          <div class="heart"></div>
+          <p class="love-text">Люблю тебя!</p>
+        </div>
+        <div class="photos-collage">
+          <div class="photo-wrap rot-left"><img src="assets/photo_2026-02-14_02-53-12-8d2ff884-fbc2-4217-ab44-9d93a6b535d1.png" alt=""></div>
+          <div class="photo-wrap rot-right"><img src="assets/photo_2026-02-14_02-58-54-2050005b-d4f6-49af-9ea3-debe5067b9d8.png" alt=""></div>
+          <div class="photo-wrap rot-left2"><img src="assets/photo_2026-02-14_02-59-17-2630ac90-e206-48f6-8729-35dc3fb6ba8b.png" alt=""></div>
+          <div class="photo-wrap rot-right2"><img src="assets/photo_2026-02-14_02-59-12-3e96e557-aa19-4946-99b2-945ecfaec4b3.png" alt=""></div>
+          <div class="photo-wrap rot-left3"><img src="assets/photo_2026-02-14_02-55-02-59647a33-583a-498d-ad23-429118e5c375.png" alt=""></div>
+          <div class="photo-wrap rot-right3"><img src="assets/photo_2026-02-14_02-54-09-f4f903fd-7d71-402a-8c64-d764b759c6df.png" alt=""></div>
+          <div class="photo-wrap rot-left4"><img src="assets/photo_2026-02-14_02-59-22-5ce03803-74fa-4656-8b58-b48febc4f030.png" alt=""></div>
+          <div class="photo-wrap rot-right4"><img src="assets/photo_2026-02-14_02-59-26-a3c40c84-d4a8-4882-906e-a2a5c76a1b1e.png" alt=""></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const screens = {
+      start: document.getElementById('screen-start'),
+      q1: document.getElementById('screen-q1'),
+      impossible1: document.getElementById('screen-impossible1'),
+      q2: document.getElementById('screen-q2'),
+      impossible2: document.getElementById('screen-impossible2'),
+      q3: document.getElementById('screen-q3'),
+      impossible3: document.getElementById('screen-impossible3'),
+      q4: document.getElementById('screen-q4'),
+      impossible4: document.getElementById('screen-impossible4'),
+      q5: document.getElementById('screen-q5'),
+      impossible5: document.getElementById('screen-impossible5'),
+      heart: document.getElementById('screen-heart')
+    };
+
+    const clickMe = document.getElementById('clickMe');
+    const buttonsQ1 = document.getElementById('buttons-q1');
+    const buttonsQ2 = document.getElementById('buttons-q2');
+    const buttonsQ3 = document.getElementById('buttons-q3');
+    const buttonsQ4 = document.getElementById('buttons-q4');
+    const buttonsQ5 = document.getElementById('buttons-q5');
+    const backToQ1 = document.getElementById('backToQ1');
+    const backToQ2 = document.getElementById('backToQ2');
+    const backToQ3 = document.getElementById('backToQ3');
+    const backToQ4 = document.getElementById('backToQ4');
+    const backToQ5 = document.getElementById('backToQ5');
+
+    const progressWrap = document.getElementById('progressWrap');
+    const progressDots = document.querySelectorAll('.progress-dot');
+    const heartOverlay = document.getElementById('heartOverlay');
+
+    const progressByScreen = {
+      start: -1,
+      q1: 1, impossible1: 1,
+      q2: 2, impossible2: 2,
+      q3: 3, impossible3: 3,
+      q4: 4, impossible4: 4,
+      q5: 5, impossible5: 5,
+      heart: -1
+    };
+
+    function updateProgress(screenId) {
+      const step = progressByScreen[screenId];
+      if (step === undefined || step < 0) {
+        progressWrap.classList.remove('visible');
+        return;
+      }
+      progressWrap.classList.add('visible');
+      progressDots.forEach((dot, i) => {
+        dot.classList.toggle('filled', i < step);
+      });
+    }
+
+    function show(screenId) {
+      Object.values(screens).forEach(s => s.classList.remove('active'));
+      screens[screenId].classList.add('active');
+      updateProgress(screenId);
+    }
+
+    clickMe.addEventListener('click', () => show('q1'));
+
+    buttonsQ1.querySelector('[data-next="q2"]').addEventListener('click', () => show('q2'));
+    buttonsQ1.querySelector('[data-next="impossible1"]').addEventListener('click', () => show('impossible1'));
+
+    backToQ1.addEventListener('click', (e) => {
+      e.preventDefault();
+      show('q2');
+    });
+
+    buttonsQ2.querySelector('[data-next="q3"]').addEventListener('click', () => show('q3'));
+    buttonsQ2.querySelector('[data-next="impossible2"]').addEventListener('click', () => show('impossible2'));
+    backToQ2.addEventListener('click', (e) => {
+      e.preventDefault();
+      show('q3');
+    });
+
+    buttonsQ3.querySelector('[data-next="q4"]').addEventListener('click', () => show('q4'));
+    buttonsQ3.querySelector('[data-next="impossible3"]').addEventListener('click', () => show('impossible3'));
+    backToQ3.addEventListener('click', (e) => {
+      e.preventDefault();
+      show('q4');
+    });
+
+    buttonsQ4.querySelector('[data-next="q5"]').addEventListener('click', () => show('q5'));
+    buttonsQ4.querySelector('[data-next="impossible4"]').addEventListener('click', () => show('impossible4'));
+    backToQ4.addEventListener('click', (e) => {
+      e.preventDefault();
+      show('q5');
+    });
+
+    buttonsQ5.querySelector('[data-next="heart"]').addEventListener('click', () => {
+      heartOverlay.classList.add('visible');
+      progressWrap.classList.remove('visible');
+      Object.values(screens).forEach(s => s.classList.remove('active'));
+      setTimeout(() => {
+        heartOverlay.classList.remove('visible');
+        screens.heart.classList.add('active');
+      }, 2400);
+    });
+    buttonsQ5.querySelector('[data-next="impossible5"]').addEventListener('click', () => show('impossible5'));
+    backToQ5.addEventListener('click', (e) => {
+      e.preventDefault();
+      heartOverlay.classList.add('visible');
+      progressWrap.classList.remove('visible');
+      Object.values(screens).forEach(s => s.classList.remove('active'));
+      setTimeout(() => {
+        heartOverlay.classList.remove('visible');
+        screens.heart.classList.add('active');
+      }, 2400);
+    });
+
+    // Кнопка «Нет» убегает от курсора
+    document.querySelectorAll('.btn-no').forEach(btn => {
+      btn.addEventListener('mouseenter', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dx = e.clientX - cx;
+        const dy = e.clientY - cy;
+        const len = Math.hypot(dx, dy) || 1;
+        const run = 56;
+        const tx = (dx / len) * run;
+        const ty = (dy / len) * run;
+        btn.style.transform = `translate(${tx}px, ${ty}px)`;
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = '';
+      });
+    });
+
+    // Декоративные сердечки на фоне
+    const emojis = ['💕', '💗', '💖', '❤️', '💘'];
+    const bg = document.getElementById('heartsBg');
+    for (let i = 0; i < 15; i++) {
+      const span = document.createElement('span');
+      span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      span.style.left = Math.random() * 100 + '%';
+      span.style.animationDelay = Math.random() * 4 + 's';
+      span.style.animationDuration = (3 + Math.random() * 3) + 's';
+      bg.appendChild(span);
+    }
+  </script>
+</body>
+</html>
